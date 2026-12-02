@@ -193,12 +193,6 @@ export const PARTNERS = {
 // ------------------------------------------------------------------
 // 사업내용
 // ------------------------------------------------------------------
-export const PROCESS = [
-  { key: "research", href: "/business/research", title: { ko: "해외시장조사", en: "Market Research" }, period: { ko: "약 1개월", en: "About 1 month" } },
-  { key: "buyers", href: "/business/buyers", title: { ko: "해외바이어발굴", en: "Buyer Discovery" }, period: { ko: "반복 진행", en: "Ongoing cycles" } },
-  { key: "tender", href: "/business/tender", title: { ko: "해외입찰대행", en: "Overseas Tender Agency" }, period: { ko: "별도 협의", en: "Negotiated separately" } },
-] as const;
-
 export const AGENCY = {
   lead: {
     ko: "글로벌마트는 국내기업의 해외지사업무를 대행합니다. 해외지사 대행의 업무의 내용은 고객과 당사가 공동으로 수립합니다.",
@@ -234,7 +228,7 @@ export const AGENCY = {
         dash: false,
         items: [
           { ko: "계약내용에 따른 지사대행 업무 진행", en: "Branch agency work is carried out according to the contract" },
-          { ko: "(예시) 시장조사, 바이어발굴, 지사업무대행 등", en: "(Examples) market research, buyer discovery, branch work on your behalf, etc." },
+          { ko: "(예시) 시장조사, 바이어발굴, 지사업무대행, 해외입찰대행 등", en: "(Examples) market research, buyer discovery, branch work on your behalf, overseas tender agency, etc." },
         ],
       },
       {

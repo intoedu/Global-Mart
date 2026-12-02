@@ -175,51 +175,9 @@ export default async function HomePage({ params }: LangParams) {
       {/* ---------------- GLOBAL NETWORK + 개척 가능지역 (PPT 4쪽) ---------------- */}
       <NetworkSection locale={locale} />
 
-      {/* ---------------- PROCESS (타임라인) ---------------- */}
-      <section className="pt-section pb-section-sm">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionTitle
-              eyebrow="Process"
-              title={ko ? "해외지사대행" : "Overseas Branch Agency"}
-              lead={
-                ko
-                  ? "해외시장개척 전략을 “고객사-글로벌마트 본사-해외주재원”이 공동으로 수립한 후, 글로벌마트 해외주재원이 귀사의 해외주재원이 되어 해외시장개척 업무를 단계별로 수행합니다. 다음의 절차는 그 예시입니다."
-                  : "Your company, Globalmart headquarters and our overseas staff draw up the market development strategy together. Globalmart's overseas staff then become your overseas staff and carry out the work step by step. The steps below are an example."
-              }
-            />
-            <Link href={lp(locale, "/business/agency")} className="btn-ghost self-start lg:self-auto">
-              {ko ? "사업내용 전체 보기" : "All services"} <Icon name="arrow-right" className="size-4" />
-            </Link>
-          </div>
-          <ol className="relative mt-stack grid gap-8 md:grid-cols-4 md:gap-grid">
-            <span className="absolute left-[clamp(22px,1.2rem+0.3vw,28px)] top-[clamp(22px,1.2rem+0.3vw,28px)] hidden h-0.5 w-[calc(100%-3rem)] bg-gradient-to-r from-accent via-sky to-orange md:block" aria-hidden />
-            <span className="absolute bottom-6 left-[clamp(22px,1.2rem+0.3vw,28px)] top-6 w-0.5 bg-gradient-to-b from-accent via-sky to-orange md:hidden" aria-hidden />
-            {[
-              { href: "/business/agency", title: { ko: "해외지사대행 계획수립", en: "Branch agency planning" }, period: { ko: "약1개월", en: "About 1 month" } },
-              { href: "/business/research", title: { ko: "해외시장조사", en: "Market research" }, period: { ko: "약1개월", en: "About 1 month" } },
-              { href: "/business/buyers", title: { ko: "인허가, 바이어발굴 등 해외지사대행", en: "Branch agency: permits, buyer discovery, etc." }, period: { ko: "1개월-4개월", en: "1–4 months" } },
-              { href: "/business/agency", title: { ko: "해외지사대행에서 무역대행으로 전환", en: "From branch agency to trade agency" }, period: null },
-            ].map((p, i) => (
-              <li key={i} data-reveal style={{ "--d": `${i * 0.12}s` } as React.CSSProperties} className="relative pl-[clamp(64px,3.5rem+0.6vw,76px)] md:pl-0">
-                <span className="absolute left-0 top-0 grid size-[clamp(44px,2.4rem+0.6vw,56px)] place-items-center rounded-full bg-ink text-sm font-black tabular-nums text-orange ring-8 ring-white md:relative">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <Link href={lp(locale, p.href)} className="group mt-0 block md:mt-6">
-                  <span className="flex items-center gap-2 text-h3 font-bold decoration-accent underline-offset-4 group-hover:underline">
-                    {t(p.title)}
-                    <Icon name="arrow-up-right" className="size-4 text-accent opacity-0 transition group-hover:opacity-100" />
-                  </span>
-                  {p.period && <span className="mt-1 block text-small text-muted">{t(p.period)}</span>}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
 
       {/* ---------------- 해외Biz정보(해외주재원 전용) — 회원 전용, 글 제목은 공개하지 않음 ---------------- */}
-      <section className="pb-[clamp(32px,1rem+2vw,64px)] pt-0">
+      <section className="pb-[clamp(32px,1rem+2vw,64px)] pt-section-sm">
         <div className="container-x">
           <div data-reveal className="rounded-3xl bg-paper p-6 sm:p-[clamp(28px,1.4rem+1.2vw,56px)]">
             <p className="eyebrow">Global Biz Info</p>

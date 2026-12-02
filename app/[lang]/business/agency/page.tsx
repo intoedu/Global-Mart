@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getT, type LangParams } from "@/lib/i18n";
-import { lp } from "@/lib/paths";
-import { AGENCY, PROCESS } from "@/lib/content";
+import { AGENCY } from "@/lib/content";
 import { BusinessShell } from "@/components/BusinessShell";
 import { Icon } from "@/components/Icon";
 
@@ -64,31 +62,6 @@ export default async function AgencyPage({ params }: LangParams) {
         </div>
       </section>
 
-      {/* 업무 진행 절차 */}
-      <section className="bg-paper py-[clamp(20px,0.8rem+0.6vw,32px)]">
-        <div className="container-x">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h2 className="text-[clamp(1.25rem,0.95rem+0.8vw,1.875rem)] font-extrabold tracking-tight text-ink">{ko ? "업무 진행 절차" : "Our process"}</h2>
-            <p className="text-small text-muted">{ko ? "업무는 다음 절차에 따라 진행됩니다." : "Engagements follow these steps."}</p>
-          </div>
-          <ol className="mt-[clamp(12px,0.5rem+0.5vw,20px)] grid gap-[clamp(10px,0.4rem+0.5vw,20px)] md:grid-cols-3">
-            {PROCESS.map((p, i) => (
-              <li key={p.key}>
-                <Link href={lp(locale, p.href)} className="group flex h-full items-center justify-between gap-4 rounded-2xl bg-white px-[clamp(16px,0.7rem+0.5vw,24px)] py-[clamp(12px,0.5rem+0.4vw,18px)] shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
-                  <span className="min-w-0">
-                    <span className="block text-caption font-bold text-orange-ink">STEP {i + 1}</span>
-                    <span className="mt-0.5 block text-[clamp(1rem,0.9rem+0.25vw,1.1875rem)] font-bold">{t(p.title)}</span>
-                    <span className="mt-0.5 block text-small text-muted">{t(p.period)}</span>
-                  </span>
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paper text-accent transition group-hover:bg-ink group-hover:text-white" aria-label={ko ? "자세히" : "Details"}>
-                    <Icon name="arrow-right" className="size-4" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
     </BusinessShell>
   );
 }
