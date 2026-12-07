@@ -52,7 +52,7 @@ export const HOME = {
         { ko: "유망 중소기업 아이템 환영", en: "Promising SME products welcome" },
         { ko: "해외바이어발굴, 인허가, 무역대행까지", en: "Buyer discovery, permits and trade agency" },
       ],
-      href: "/business/buyers",
+      href: "/partnership",
     },
     {
       no: "03",
@@ -62,7 +62,7 @@ export const HOME = {
         { ko: "세무 혹은 회계감사 의뢰시 3개월 무상 해외지사대행", en: "3 months of free overseas branch agency when you commission tax or audit work" },
         { ko: "연1회 해외시장개척 아웃리치", en: "A yearly overseas market outreach program" },
       ],
-      href: "/company/partners",
+      href: "/company/partners?org=samji",
     },
   ],
   fee: {
@@ -188,6 +188,26 @@ export const PARTNERS = {
       },
     },
   ],
+};
+
+// ------------------------------------------------------------------
+// 제휴 요청 — 메인 2번째 카드 '자세히 보기' (의뢰인 문안 그대로)
+// ------------------------------------------------------------------
+export const PARTNERSHIP = {
+  title: { ko: "제휴 요청", en: "Partnership Requests" } satisfies L,
+  intro: {
+    ko: "우리는 산업개발 프로젝트나 해외 유망 아이템에 대해서는 기업제휴 형태로 해외시장개척을 하길 희망합니다. 세계 각국에 동시에 진출할 수 있는 아이템을 환영합니다.",
+    en: "For industrial development projects and promising items for overseas markets, we hope to develop markets through business partnerships. We welcome items that can enter many countries at the same time.",
+  } satisfies L,
+  examples: [
+    { ko: "국제지역개발(산업개발, 발전소, 원전 등) 협력 프로젝트", en: "International regional development cooperation projects (industrial development, power plants, nuclear power, etc.)" },
+    { ko: "해외 유망 중소기업 아이템", en: "Promising SME items for overseas markets" },
+    { ko: "S/W, 게임, 화장품, IT 기타", en: "Software, games, cosmetics, IT and more" },
+  ] satisfies L[],
+  closing: {
+    ko: "해외 유망 아이템을 소지하신 기업들은 제휴요청을 해 주시면 감사하겠습니다.",
+    en: "Companies with promising items for overseas markets are welcome to send us a partnership request.",
+  } satisfies L,
 };
 
 // ------------------------------------------------------------------

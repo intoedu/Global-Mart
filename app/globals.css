@@ -439,3 +439,13 @@ html.js [data-reveal].is-in {
 html[data-viewing-post] .page-hero-lead {
   display: none;
 }
+
+/* 제휴기관 페이지: ?org=samji 면 삼지회계법인만 (components/OrgFilter.tsx) */
+html[data-org="samji"] [data-org="irdca"],
+html[data-org="samji"] .page-hero-lead {
+  display: none;
+}
+html[data-org="samji"] .org-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 48rem;
+}
