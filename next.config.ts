@@ -2,8 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * GitHub Pages 정적 배포
- * - 프로젝트 페이지 주소(https://intoedu.github.io/Global-Mart/)에 맞춰 basePath 를 사용합니다.
- * - 나중에 globalmart21.com 같은 자체 도메인을 연결하면 NEXT_PUBLIC_BASE_PATH 를 빈 값으로 빌드하세요.
+ * - basePath 는 배포 워크플로가 정합니다: github.io 프로젝트 주소면 /Global-Mart, 자체 도메인(.github/custom-domain.txt)이면 빈 값.
  */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

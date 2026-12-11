@@ -32,11 +32,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # 자체 도메인 전환 스위치: .github/custom-domain.txt 에 도메인(예: globalmart21.com)이 적혀 있으면 그 도메인으로,
+      # 파일이 없으면 https://intoedu.github.io/Global-Mart/ 로 배포합니다. (되돌릴 때는 파일만 지우면 됩니다)
+      - name: Read custom domain
+        id: domain
+        run: |
+          d=$(tr -d ' \r\n' < .github/custom-domain.txt 2>/dev/null || true)
+          echo "name=$d" >> "$GITHUB_OUTPUT"
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /Global-Mart
-          NEXT_PUBLIC_SITE_URL: https://intoedu.github.io/Global-Mart
+          # 자체 도메인이면 주소 앞에 /Global-Mart 를 붙이지 않습니다.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.domain.outputs.name == '' && '/Global-Mart' || '' }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.domain.outputs.name != '' && format('https://{0}', steps.domain.outputs.name) || 'https://intoedu.github.io/Global-Mart' }}
           NEXT_PUBLIC_DATA_BRANCH: ${{ github.ref_name }}
       - name: Add notes for the published branch
         run: |
@@ -49,3 +57,5 @@ jobs:
           publish_dir: ./out
           publish_branch: main
           commit_message: "Deploy site"
+          # 자체 도메인이면 배포할 때마다 CNAME 파일을 함께 올려 도메인 연결이 풀리지 않게 합니다.
+          cname: ${{ steps.domain.outputs.name }}
