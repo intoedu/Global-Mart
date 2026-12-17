@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { getT, type LangParams } from "@/lib/i18n";
 import { RESEARCH } from "@/lib/content";
 import { BusinessShell, FeatureGrid } from "@/components/BusinessShell";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "해외시장조사" : "Market Research" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "해외시장조사" : "Market Research", ...pageMeta(lang, "/business/research") };
 }
 
 export default async function ResearchPage({ params }: LangParams) {

@@ -4,8 +4,11 @@ import { getT, type LangParams } from "@/lib/i18n";
 import { lp } from "@/lib/paths";
 import { SITE } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "개인정보처리방침 · Privacy Policy" };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  return { title: "개인정보처리방침 · Privacy Policy", ...pageMeta((await params).lang, "/privacy") };
+}
 
 /**
  * 시행일 — 홈페이지를 공개하는 날짜가 정해지면 "2026-12-01" 처럼 적어 주세요.

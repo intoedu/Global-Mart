@@ -4,11 +4,13 @@ import { getT, type LangParams } from "@/lib/i18n";
 import { BIZ_INTRO } from "@/lib/content";
 import { PageHero } from "@/components/PageHero";
 import { BizApp, BizFallback } from "@/components/board/BizApp";
+import { pageMeta } from "@/lib/seo";
 
 const TITLE = { ko: "해외Biz정보(해외주재원 전용)", en: "Global Biz Info (Overseas Staff Only)" };
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? TITLE.ko : TITLE.en };
+  const { lang } = await params;
+  return { title: lang === "ko" ? TITLE.ko : TITLE.en, ...pageMeta(lang, "/biz") };
 }
 
 /**

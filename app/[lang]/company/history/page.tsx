@@ -4,6 +4,7 @@ import { lp } from "@/lib/paths";
 import { HISTORY } from "@/lib/content";
 import { PageHero } from "@/components/PageHero";
 import { SectionNav } from "@/components/SectionNav";
+import { pageMeta } from "@/lib/seo";
 
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -15,7 +16,8 @@ function historyDate(date: string, ko: boolean) {
 }
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "연혁" : "History" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "연혁" : "History", ...pageMeta(lang, "/company/history") };
 }
 
 export default async function HistoryPage({ params }: LangParams) {

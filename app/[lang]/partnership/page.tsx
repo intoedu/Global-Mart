@@ -5,9 +5,11 @@ import { lp } from "@/lib/paths";
 import { PARTNERSHIP } from "@/lib/content";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "제휴 요청" : "Partnership Requests" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "제휴 요청" : "Partnership Requests", ...pageMeta(lang, "/partnership") };
 }
 
 /** 제휴 요청 — 메인 2번째 카드(유망 아이템 해외시장개척과 해외 프로젝트 입찰)의 '자세히 보기' */

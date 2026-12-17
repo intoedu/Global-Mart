@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { FontLoader } from "@/components/FontLoader";
 import { generateLangParams, toLocale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
+import { SITE_META } from "@/lib/seo";
 
 export const generateStaticParams = generateLangParams;
 export const dynamicParams = false;
@@ -19,15 +20,13 @@ export const viewport: Viewport = {
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const locale = toLocale((await params).lang);
-  const title = locale === "ko" ? "글로벌마트 | 해외지사대행 · 해외시장개척" : "Globalmart | Overseas Branch Agency & Market Entry";
-  const description =
-    locale === "ko"
-      ? "해외시장진출은 글로벌마트와 함께. 해외지사대행, 해외시장조사, 해외바이어발굴, 해외입찰대행까지 현지 전문인력이 함께 합니다."
-      : "Go global with Globalmart: overseas branch agency, market research, buyer discovery and overseas tenders, with local specialists.";
+  const title = SITE_META.title[locale];
+  const description = SITE_META.description[locale];
   return {
     metadataBase: new URL(SITE.url + "/"),
     title: { default: title, template: locale === "ko" ? "%s | 글로벌마트" : "%s | Globalmart" },
     description,
+    // canonical · og:url · hreflang 은 페이지마다 lib/seo.ts 의 pageMeta() 로 넣습니다. (여기에 두면 모든 페이지가 같은 주소가 됨)
     openGraph: { title, description, siteName: "Globalmart", type: "website", locale: locale === "ko" ? "ko_KR" : "en_US" },
   };
 }

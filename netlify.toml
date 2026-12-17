@@ -1,0 +1,28 @@
+# Netlify 배포 설정 — https://globalmart.kr
+#
+# - Netlify 의 배포 브랜치(Production branch)는 netlify.toml 이 아니라 Netlify 화면에서 정합니다:
+#   Site configuration › Build & deploy › Branches and deploy contexts › Production branch
+#   = claude/magical-meitner-h496nk  (관리자 화면이 글을 저장하는 소스 브랜치)
+# - main 브랜치는 GitHub Pages 용 빌드 결과물(소스 없음)이라 Netlify 배포 브랜치로 쓰면 안 됩니다.
+
+[build]
+  command = "npm run build"
+  # next.config.ts 의 output: "export" 결과 폴더
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # 자체 도메인이라 주소 앞에 /Global-Mart 를 붙이지 않음 (모든 경로가 / 부터 시작)
+  NEXT_PUBLIC_BASE_PATH = ""
+  # canonical · og:url · hreflang · sitemap · robots 에 쓰는 사이트 주소
+  NEXT_PUBLIC_SITE_URL = "https://globalmart.kr"
+  # 관리자 화면이 글을 읽고 저장하는 브랜치 (lib/github.ts)
+  NEXT_PUBLIC_DATA_BRANCH = "claude/magical-meitner-h496nk"
+
+# 루트(/) → 한국어 메인(/ko/)
+# out/index.html 이 실제로 있어서, force = true 가 없으면 Netlify 는 파일을 먼저 보여 주고 이 규칙을 건너뜁니다.
+[[redirects]]
+  from = "/"
+  to = "/ko/"
+  status = 301
+  force = true

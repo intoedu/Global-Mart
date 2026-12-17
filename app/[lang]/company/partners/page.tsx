@@ -7,9 +7,11 @@ import { PageHero } from "@/components/PageHero";
 import { SectionNav } from "@/components/SectionNav";
 import { Icon } from "@/components/Icon";
 import { OrgFilter } from "@/components/OrgFilter";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "제휴기관" : "Partner Institutions" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "제휴기관" : "Partner Institutions", ...pageMeta(lang, "/company/partners") };
 }
 
 export default async function PartnersPage({ params }: LangParams) {

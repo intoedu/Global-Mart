@@ -3,9 +3,11 @@ import { getT, type LangParams } from "@/lib/i18n";
 import { BUYERS } from "@/lib/content";
 import { BusinessShell } from "@/components/BusinessShell";
 import { Icon } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "해외바이어발굴" : "Buyer Discovery" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "해외바이어발굴" : "Buyer Discovery", ...pageMeta(lang, "/business/buyers") };
 }
 
 export default async function BuyersPage({ params }: LangParams) {

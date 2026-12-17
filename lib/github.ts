@@ -10,7 +10,7 @@ import type { EncryptedFile } from "./types";
 
 /**
  * 게시판 데이터(public/data/biz.json, public/data/files/**)와 관리자 토큰(public/data/admin.json)이 있는 소스 브랜치.
- * GitHub Actions 빌드는 NEXT_PUBLIC_DATA_BRANCH(= 푸시된 브랜치)를 넣어 줍니다.
+ * GitHub Actions 빌드는 NEXT_PUBLIC_DATA_BRANCH(= 푸시된 브랜치)를, Netlify 빌드는 netlify.toml 의 값을 넣어 줍니다.
  * 값이 없을 때(로컬 빌드 등)는 소스 브랜치를 씁니다. main 은 배포본만 있어 데이터 파일이 없습니다.
  */
 export const SOURCE_BRANCH = "claude/magical-meitner-h496nk";
@@ -131,6 +131,12 @@ export async function deleteRepoFile(token: string, path: string, message: strin
 }
 
 export const ACTIONS_URL = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}/actions`;
+
+/**
+ * 관리자 화면의 '반영 진행 상황 보기' 링크.
+ * Netlify 빌드면 next.config.ts 가 Netlify 배포 목록 주소를 넣어 주고, 아니면(GitHub Pages) GitHub Actions 화면.
+ */
+export const DEPLOY_STATUS_URL = process.env.DEPLOY_STATUS_URL || ACTIONS_URL;
 
 /**
  * 관리자 토큰 파일(public/data/admin.json) 읽기 — 토큰 없이 읽습니다.

@@ -3,9 +3,11 @@ import { getT, type LangParams } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "Contact Us · 상담 문의" : "Contact Us" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "Contact Us · 상담 문의" : "Contact Us", ...pageMeta(lang, "/contact") };
 }
 
 export default async function ContactPage({ params }: LangParams) {

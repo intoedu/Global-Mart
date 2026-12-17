@@ -5,9 +5,11 @@ import { SITE } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { SectionNav } from "@/components/SectionNav";
 import { Icon } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "오시는 길" : "Location" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "오시는 길" : "Location", ...pageMeta(lang, "/company/location") };
 }
 
 export default async function LocationPage({ params }: LangParams) {

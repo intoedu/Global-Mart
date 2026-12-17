@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { photo, type PhotoKey } from "@/lib/photos";
@@ -11,6 +12,11 @@ import { NetworkSection } from "@/components/NetworkSection";
 import { Icon } from "@/components/Icon";
 import { SectionTitle } from "@/components/PageHero";
 import offices from "@/lib/offices.json";
+import { pageMeta } from "@/lib/seo";
+
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  return pageMeta((await params).lang, "/");
+}
 
 const SERVICE_ICONS = ["briefcase", "chart", "handshake"];
 const SERVICE_PHOTOS: PhotoKey[] = ["meeting", "ship", "tax"];

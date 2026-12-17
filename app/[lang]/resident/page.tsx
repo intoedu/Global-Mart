@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { getT, type LangParams } from "@/lib/i18n";
 import { ResidentRedirect } from "@/components/board/ResidentRedirect";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "해외Biz정보(해외주재원 전용)" : "Global Biz Info (Overseas Staff Only)", robots: { index: false } };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "해외Biz정보(해외주재원 전용)" : "Global Biz Info (Overseas Staff Only)", robots: { index: false }, ...pageMeta(lang, "/biz") };
 }
 
 /**

@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { getT, type LangParams } from "@/lib/i18n";
 import { PageHero } from "@/components/PageHero";
 import { AdminApp } from "@/components/admin/AdminApp";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "관리자", robots: { index: false } };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  return { title: "관리자", robots: { index: false }, ...pageMeta((await params).lang, "/admin") };
+}
 
 export default async function AdminPage({ params }: LangParams) {
   const { locale } = getT((await params).lang);

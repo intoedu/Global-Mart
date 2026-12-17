@@ -6,9 +6,11 @@ import { SITE } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { OfficesExplorer } from "@/components/OfficesExplorer";
 import { Icon } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "해외지사" : "Global Offices" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "해외지사" : "Global Offices", ...pageMeta(lang, "/offices") };
 }
 
 export default async function OfficesPage({ params }: LangParams) {

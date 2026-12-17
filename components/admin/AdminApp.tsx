@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ACTIONS_URL, ConflictError, DATA_BRANCH, checkToken, createBinaryFile, deleteRepoFile, fetchAdminFiles, readFile, readFileOrNull, writeFile } from "@/lib/github";
+import { DEPLOY_STATUS_URL, ConflictError, DATA_BRANCH, checkToken, createBinaryFile, deleteRepoFile, fetchAdminFiles, readFile, readFileOrNull, writeFile } from "@/lib/github";
 import {
   MIN_PASSWORD_LENGTH,
   checkPassword,
@@ -30,6 +30,7 @@ import {
   normalizeBoard,
 } from "@/lib/board";
 import { formatDate } from "@/lib/format";
+import { BASE_PATH } from "@/lib/paths";
 import type { Attachment, BoardCategory, BoardData, BoardPost, EncryptedFile } from "@/lib/types";
 import { Icon } from "../Icon";
 
@@ -81,7 +82,7 @@ type Notify = { ok: (what: string) => void; error: (t: string) => void; warn: (t
  * - GitHub 토큰으로 저장소의 public/data/biz.json(회원 비밀번호로 암호화)을 직접 고칩니다.
  *   현재 회원 비밀번호를 넣어야 글을 고칠 수 있습니다.
  * - 본문 이미지·첨부 파일은 게시판 파일 키로 암호화해 public/data/files/biz/ 에 올립니다.
- * - 저장하면 GitHub Actions 가 사이트를 다시 만들어 1~2분 뒤 반영됩니다.
+ * - 저장하면 소스 브랜치에 커밋이 생기고, 배포 서비스(Netlify · GitHub Pages)가 사이트를 다시 만들어 1~2분 뒤 반영됩니다.
  */
 export function AdminApp() {
   const [token, setToken] = useState("");
@@ -160,7 +161,7 @@ export function AdminApp() {
           >
             {notice.text}{" "}
             {notice.kind === "ok" && (
-              <a href={ACTIONS_URL} target="_blank" rel="noreferrer" className="font-semibold underline">
+              <a href={DEPLOY_STATUS_URL} target="_blank" rel="noreferrer" className="font-semibold underline">
                 반영 진행 상황 보기
               </a>
             )}
@@ -235,8 +236,8 @@ function AdminGate({ onReady }: { onReady: (t: string, message?: Notice) => void
         이 브라우저에 로그인 유지 (개인 PC에서만)
       </label>
       <p id="remember-help" className="mt-1.5 pl-6.5 text-xs leading-relaxed text-muted">
-        체크하지 않으면 이 탭에만 기억되고, 탭을 닫으면 로그아웃됩니다. 체크하면 GitHub 토큰이 브라우저에 계속 남고,
-        같은 주소(intoedu.github.io)의 다른 페이지와 저장 공간을 함께 쓰게 되므로 권장하지 않습니다. 공용 PC에서는 체크하지 마세요.
+        체크하지 않으면 이 탭에만 기억되고, 탭을 닫으면 로그아웃됩니다. 체크하면 GitHub 토큰이 이 브라우저에 계속 남습니다
+        {BASE_PATH ? "(github.io 주소는 같은 계정의 다른 페이지와 저장 공간을 함께 쓰므로 권장하지 않습니다)" : ""}. 공용 PC에서는 체크하지 마세요.
       </p>
     </div>
   );

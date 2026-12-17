@@ -3,9 +3,11 @@ import { getT, type LangParams } from "@/lib/i18n";
 import { AGENCY } from "@/lib/content";
 import { BusinessShell } from "@/components/BusinessShell";
 import { Icon } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "해외지사대행" : "Overseas Branch Agency" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "해외지사대행" : "Overseas Branch Agency", ...pageMeta(lang, "/business/agency") };
 }
 
 export default async function AgencyPage({ params }: LangParams) {

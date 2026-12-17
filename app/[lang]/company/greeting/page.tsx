@@ -6,9 +6,11 @@ import { asset, lp } from "@/lib/paths";
 import { GREETING } from "@/lib/content";
 import { PageHero } from "@/components/PageHero";
 import { SectionNav } from "@/components/SectionNav";
+import { pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return { title: (await params).lang === "ko" ? "인사말" : "Greetings" };
+  const { lang } = await params;
+  return { title: lang === "ko" ? "인사말" : "Greetings", ...pageMeta(lang, "/company/greeting") };
 }
 
 export default async function GreetingPage({ params }: LangParams) {
