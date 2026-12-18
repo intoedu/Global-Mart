@@ -89,7 +89,23 @@ npm install
 npm run dev     # http://localhost:3000/ko/
 ```
 
-## 배포 (Netlify · https://globalmart.kr)
+## 배포 (Cloudflare Pages · https://globalmart.kr)
+
+Cloudflare Pages 는 `netlify.toml` 을 읽지 않으므로 대시보드에 아래 값을 넣습니다. (Netlify 는 Cloudflare 전환이 끝날 때까지 그대로 둠)
+
+| 설정 | 값 |
+|---|---|
+| 프로덕션 브랜치 | **`claude/magical-meitner-h496nk`** (`main` 은 빌드 결과물뿐이라 지정하면 안 됨) |
+| 프레임워크 프리셋 | `None` |
+| 빌드 명령 | `npm run build` |
+| 빌드 출력 디렉터리 | `out` |
+| 환경변수 (Production · Preview 둘 다) | `NODE_VERSION=22` · `NEXT_PUBLIC_SITE_URL=https://globalmart.kr` · `NEXT_PUBLIC_DATA_BRANCH=claude/magical-meitner-h496nk` · (선택) `DEPLOY_STATUS_URL=Cloudflare 배포 목록 주소` |
+| 넣지 않는 변수 | `NEXT_PUBLIC_BASE_PATH` — 없으면 빈 값(경로가 `/` 부터). `/` 등을 넣으면 경로가 깨짐 |
+
+- Node 버전은 저장소의 `.nvmrc`(22)로도 지정됩니다.
+- 리다이렉트 `/` → `/ko/`(301)는 `npm run build` 직후 `scripts/write-redirects.mjs` 가 `out/_redirects` 로 만듭니다. Netlify 빌드(`NETLIFY=true`)와 GitHub Pages 빌드(basePath 있음)에서는 만들지 않습니다. Netlify 는 `_redirects` 를 `netlify.toml` 보다 먼저 읽어 강제 규칙을 막고, Netlify 의 강제 표기(`301!`)는 Cloudflare 가 받지 않기 때문입니다.
+
+## 배포 (Netlify · 전환 기간 동안 유지)
 
 설정 파일: `netlify.toml` (빌드 명령 `npm run build`, 게시 폴더 `out`, Node 22)
 
