@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
  * 시행일 — 홈페이지를 공개하는 날짜가 정해지면 "2026-12-01" 처럼 적어 주세요.
  * 비어 있으면 "홈페이지 공개일부터 시행" 으로 표시합니다.
  */
-const EFFECTIVE_DATE: string | null = null;
+const EFFECTIVE_DATE: string | null = "2026-12-19";
 
 type Item = string | { t: string; href?: string };
 type Section = { h: string; b: Item[] };
@@ -41,7 +41,7 @@ export default async function PrivacyPage({ params }: LangParams) {
       b: [
         "홈페이지에는 회원가입이나 상담 신청서가 없으며, 홈페이지를 통해 개인정보를 입력받지 않습니다.",
         "전화·이메일로 상담을 요청하시는 경우, 정보주체가 직접 알려 주시는 성명, 회사명, 연락처, 이메일, 문의 내용을 상담에 이용합니다.",
-        "회사는 홈페이지에서 쿠키나 방문 기록을 따로 수집하지 않습니다. 다만 아래 7번의 외부 서비스가 접속 과정에서 IP 주소, 브라우저 정보 등을 받을 수 있습니다.",
+        "회사는 홈페이지에서 쿠키나 방문 기록을 따로 수집하지 않습니다. 다만 아래 6번의 홈페이지 호스팅 업체와 7번의 외부 서비스가 접속 과정에서 IP 주소, 브라우저 정보 등을 받을 수 있습니다.",
       ],
     },
     {
@@ -70,7 +70,12 @@ export default async function PrivacyPage({ params }: LangParams) {
       h: "6. 개인정보 처리의 위탁 및 국외 이전",
       b: [
         `이메일 문의는 회사 이메일(${SITE.email}) 계정으로 받습니다.`,
-        "홈페이지 호스팅: GitHub Pages(GitHub, Inc.) — 홈페이지에 접속하면 IP 주소 등 접속 정보가 GitHub 의 서버에 기록될 수 있습니다.",
+        "홈페이지 호스팅(위탁): Cloudflare, Inc.(Cloudflare Pages) — 홈페이지 파일을 보관하고 방문자에게 전송합니다.",
+        "국외 이전 — 이전받는 자: Cloudflare, Inc. (미국, 101 Townsend St, San Francisco, CA 94107 · 개인정보 문의: dpo@cloudflare.com (Data Protection Officer))",
+        "이전 항목: 홈페이지 접속 시 생기는 접속 정보(IP 주소, 브라우저 종류, 요청한 페이지 주소, 접속 일시)",
+        "이전 국가·시기·방법: 미국 및 유럽경제지역(EEA) 등 Cloudflare가 운영하는 국가 / 홈페이지에 접속할 때마다 / 인터넷(HTTPS 암호화 통신)으로 전송",
+        "이용 목적 및 보유·이용 기간: 홈페이지 전송, 장애 대응 및 보안(공격 차단) / Cloudflare 개인정보처리방침에서 정한 기간 (회사는 이 접속 정보를 따로 받거나 보관하지 않습니다)",
+        "거부 방법 및 효과: 접속 정보는 홈페이지를 보여 드리는 데 꼭 필요하므로, 거부하시려면 홈페이지에 접속하지 않으시면 됩니다. 이 경우에도 전화·이메일로 상담하실 수 있습니다.",
         "위탁 업체 및 업무 내용이 변경될 경우 본 방침을 통해 알려 드립니다.",
       ],
     },
@@ -120,7 +125,7 @@ export default async function PrivacyPage({ params }: LangParams) {
       b: [
         "This website has no member sign-up and no inquiry form, and it does not ask you to enter personal data.",
         "When you contact us by phone or email, we use the details you give us (name, company, phone number, email and your message) to answer you.",
-        "We do not set our own cookies or collect visit logs on this website. The external services listed in section 7 may, however, receive your IP address and browser information when a page loads.",
+        "We do not set our own cookies or collect visit logs on this website. However, our hosting provider (section 6) and the external services listed in section 7 may receive your IP address and browser information when a page loads.",
       ],
     },
     {
@@ -149,7 +154,12 @@ export default async function PrivacyPage({ params }: LangParams) {
       h: "6. Processors and transfer outside Korea",
       b: [
         `Email inquiries are received at our company email account (${SITE.email}).`,
-        "Website hosting: GitHub Pages (GitHub, Inc.). When you visit the website, connection data such as your IP address may be recorded on GitHub's servers.",
+        "Website hosting (processor): Cloudflare, Inc. (Cloudflare Pages) stores the website files and delivers them to visitors.",
+        "Transfer abroad — recipient: Cloudflare, Inc. (USA, 101 Townsend St, San Francisco, CA 94107 · privacy contact: dpo@cloudflare.com (Data Protection Officer))",
+        "Data transferred: connection data created when you visit the website (IP address, browser type, requested page address, time of access)",
+        "Countries, timing and method: the United States, the European Economic Area and other countries where Cloudflare operates / each time you visit the website / sent over the internet using encrypted HTTPS connections",
+        "Purpose and retention: delivering the website, handling outages and security (blocking attacks) / for the period set in Cloudflare's privacy policy (we do not receive or keep this connection data ourselves)",
+        "How to refuse and the effect: this connection data is needed to show you the website, so to refuse, please do not visit the website. You can still contact us by phone or email.",
         "If our processors or their tasks change, we will announce it in this policy.",
       ],
     },
