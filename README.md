@@ -103,6 +103,7 @@ Cloudflare Pages 는 `netlify.toml` 을 읽지 않으므로 대시보드에 아�
 | 넣지 않는 변수 | `NEXT_PUBLIC_BASE_PATH` — 없으면 빈 값(경로가 `/` 부터). `/` 등을 넣으면 경로가 깨짐 |
 
 - Node 버전은 저장소의 `.nvmrc`(22)로도 지정됩니다.
+- **자동 배포(Deploy Hook)**: Cloudflare 의 Git 연결이 끊겨 있어, 소스 브랜치에 push 될 때마다(관리자 글 저장 포함) `.github/workflows/cloudflare-deploy-hook.yml` 이 GitHub Secret `CF_DEPLOY_HOOK_URL`(Cloudflare Deploy Hook 주소)로 배포를 요청합니다. Secret 등록: 저장소 › Settings › Secrets and variables › Actions › New repository secret. Git 연결을 다시 살리면 배포가 두 번 일어나므로 이 워크플로를 끕니다.
 - 리다이렉트 `/` → `/ko/`(301)는 `npm run build` 직후 `scripts/write-redirects.mjs` 가 `out/_redirects` 로 만듭니다. Netlify 빌드(`NETLIFY=true`)와 GitHub Pages 빌드(basePath 있음)에서는 만들지 않습니다. Netlify 는 `_redirects` 를 `netlify.toml` 보다 먼저 읽어 강제 규칙을 막고, Netlify 의 강제 표기(`301!`)는 Cloudflare 가 받지 않기 때문입니다.
 
 ## 배포 (Netlify · 전환 기간 동안 유지)

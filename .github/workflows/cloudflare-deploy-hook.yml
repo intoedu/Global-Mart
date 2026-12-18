@@ -1,0 +1,44 @@
+# Cloudflare Pages 배포 호출 (Deploy Hook)
+#
+# - 소스 브랜치(claude/magical-meitner-h496nk)에 push 될 때마다 Cloudflare Pages 의 Deploy Hook 주소로 POST 를 보내
+#   https://globalmart.kr (Cloudflare Pages 프로젝트 global-mart)을 다시 빌드·배포하게 합니다.
+#   관리자 화면의 글 저장도 GitHub API 커밋(= push)이라 이 워크플로가 실행됩니다.
+# - GitHub Pages 워크플로(pages.yml)와 별개 파일입니다. GitHub Pages 를 꺼도 이 파일은 그대로 둡니다.
+# - Deploy Hook 주소는 GitHub Secret "CF_DEPLOY_HOOK_URL" 에 넣습니다.
+#   (Settings › Secrets and variables › Actions › New repository secret) 주소가 새면 누구나 빌드를 일으킬 수 있으므로
+#   코드·로그에 남기지 않습니다. 새었다고 생각되면 Cloudflare 에서 Hook 을 지우고 새로 만들어 Secret 을 바꿉니다.
+# - Cloudflare 의 Git 연결을 다시 살리면 push 마다 Git 배포와 이 Hook 배포가 둘 다 일어나므로, 그때는 이 워크플로를 끄거나 지웁니다.
+
+name: Deploy to Cloudflare Pages (hook)
+
+on:
+  push:
+    branches: [claude/magical-meitner-h496nk]
+
+# 저장소에 접근할 일이 없으므로 권한은 하나도 주지 않습니다.
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call Cloudflare Pages deploy hook
+        env:
+          HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "::error::GitHub Secret CF_DEPLOY_HOOK_URL 이 없습니다. Settings › Secrets and variables › Actions 에 등록해 주세요."
+            exit 1
+          fi
+          # 응답 본문은 출력하지 않고 상태 코드만 남깁니다. 일시적 오류(연결 오류·5xx 등)는 3번까지 다시 시도하고, 2xx 가 아니면 워크플로를 실패로 표시합니다.
+          # 재시도할 때 curl 이 받은 내용을 비우므로 /dev/null 이 아닌 임시 파일로 받습니다(/dev/null 이면 재시도에서 오류 23).
+          body=$(mktemp)
+          code=$(curl -sS --retry 3 --retry-all-errors --retry-delay 5 --max-time 30 -o "$body" -w '%{http_code}' -X POST "$HOOK_URL") || true
+          rm -f "$body"
+          if [ -z "$code" ] || [ "$code" = "000" ]; then code="연결 실패"; fi
+          echo "Cloudflare 응답: HTTP $code (커밋 ${GITHUB_SHA::7})"
+          case "$code" in
+            2??) echo "배포 요청 완료 — Cloudflare 대시보드 › Workers & Pages › global-mart › Deployments 에서 진행 상황을 확인하세요." ;;
+            *) echo "::error::Cloudflare Deploy Hook 호출 실패 (HTTP $code). Secret 주소가 맞는지, Hook 이 지워지지 않았는지 확인해 주세요."; exit 1 ;;
+          esac
