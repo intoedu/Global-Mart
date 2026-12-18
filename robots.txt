@@ -5,4 +5,4 @@ Disallow: /en/admin/
 Disallow: /ko/resident/
 Disallow: /en/resident/
 
-Sitemap: https://intoedu.github.io/Global-Mart/sitemap.xml
+Sitemap: https://globalmart.kr/sitemap.xml
