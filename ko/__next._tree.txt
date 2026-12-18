@@ -1,4 +1,4 @@
 :HL["/Global-Mart/_next/static/chunks/2miz4caf-uxom.css","style"]
 2:[["children",{"s":"__PAGE__","h":128}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"ko","s":[]},"h":65584,"c":"$Q2"}]]
-0:{"b":"3YAcSyFAicONMyTVUokxp","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"wn6YCDayamknW5wZc0QZZ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
