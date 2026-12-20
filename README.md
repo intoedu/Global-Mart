@@ -99,7 +99,7 @@ Cloudflare Pages 는 `netlify.toml` 을 읽지 않으므로 대시보드에 아�
 | 프레임워크 프리셋 | `None` |
 | 빌드 명령 | `npm run build` |
 | 빌드 출력 디렉터리 | `out` |
-| 환경변수 (Production · Preview 둘 다) | `NODE_VERSION=22` · `NEXT_PUBLIC_SITE_URL=https://globalmart.kr` · `NEXT_PUBLIC_DATA_BRANCH=claude/magical-meitner-h496nk` · (선택) `DEPLOY_STATUS_URL=Cloudflare 배포 목록 주소` |
+| 환경변수 (Production · Preview 둘 다) | `NODE_VERSION=22` · `NEXT_PUBLIC_SITE_URL=https://globalmart.kr` · `NEXT_PUBLIC_DATA_BRANCH=claude/magical-meitner-h496nk` |
 | 넣지 않는 변수 | `NEXT_PUBLIC_BASE_PATH` — 없으면 빈 값(경로가 `/` 부터). `/` 등을 넣으면 경로가 깨짐 |
 
 - Node 버전은 저장소의 `.nvmrc`(22)로도 지정됩니다.
@@ -118,7 +118,7 @@ Cloudflare Pages 는 `netlify.toml` 을 읽지 않으므로 대시보드에 아�
 | 리다이렉트 | `/` → `/ko/` (301, `force = true`: `/index.html` 이 있어서 force 없이는 규칙이 무시됨) |
 
 - canonical · og:url · hreflang(ko/en/x-default)은 페이지마다 `lib/seo.ts` 의 `pageMeta()` 로 넣습니다. 새 페이지를 만들면 `generateMetadata` 에 `...pageMeta(lang, "/경로")` 를 꼭 넣어 주세요.
-- 관리자 화면의 '반영 진행 상황 보기'는 Netlify 빌드에서는 Netlify 배포 목록, GitHub Pages 빌드에서는 GitHub Actions 로 연결됩니다.
+- 관리자 화면에서 글을 저장하면 '1~2분 뒤 사이트에 반영됩니다' 안내와 함께 '사이트에서 확인하기'(홈페이지의 해외Biz정보 게시판) 링크가 나옵니다. 배포 대시보드에 로그인하지 않아도 담당자가 반영 여부를 직접 볼 수 있게 하려는 것입니다. (예전의 `DEPLOY_STATUS_URL` 환경변수는 더 이상 쓰지 않습니다)
 
 ### GitHub Pages (옛 주소, 보조)
 

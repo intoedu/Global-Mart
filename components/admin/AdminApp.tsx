@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DEPLOY_STATUS_URL, ConflictError, DATA_BRANCH, checkToken, createBinaryFile, deleteRepoFile, fetchAdminFiles, readFile, readFileOrNull, writeFile } from "@/lib/github";
+import { ConflictError, DATA_BRANCH, checkToken, createBinaryFile, deleteRepoFile, fetchAdminFiles, readFile, readFileOrNull, writeFile } from "@/lib/github";
 import {
   MIN_PASSWORD_LENGTH,
   checkPassword,
@@ -30,7 +30,7 @@ import {
   normalizeBoard,
 } from "@/lib/board";
 import { formatDate } from "@/lib/format";
-import { BASE_PATH } from "@/lib/paths";
+import { BASE_PATH, lp } from "@/lib/paths";
 import type { Attachment, BoardCategory, BoardData, BoardPost, EncryptedFile } from "@/lib/types";
 import { Icon } from "../Icon";
 
@@ -41,7 +41,11 @@ const IMAGE_ACCEPT = "image/png,image/jpeg,image/gif,image/webp";
 const IMAGE_TYPES = new Set(IMAGE_ACCEPT.split(","));
 const NET_ERROR = "GitHub에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.";
 
-type Notice = { kind: "ok" | "error" | "warn"; text: string } | null;
+/** href 가 있으면 알림 끝에 '사이트에서 확인하기' 링크를 붙입니다. */
+type Notice = { kind: "ok" | "error" | "warn"; text: string; href?: string } | null;
+
+/** 저장한 글이 보이는 홈페이지 게시판 (관리자 담당자가 로그인 없이 반영 여부를 확인하는 곳) */
+const BOARD_PAGE = `${BASE_PATH}${lp("ko", "/biz")}`;
 
 /**
  * 새 글 번호: 지운 글의 번호를 다시 쓰지 않도록 파일의 next_id 와 "가장 큰 번호 + 1" 중 큰 값.
@@ -73,7 +77,7 @@ const tokenStore = {
   },
 };
 
-type Notify = { ok: (what: string) => void; error: (t: string) => void; warn: (t: string) => void };
+type Notify = { ok: (what: string, href?: string) => void; error: (t: string) => void; warn: (t: string) => void };
 
 /**
  * 관리자 화면 (정적 사이트용)
@@ -109,7 +113,7 @@ export function AdminApp() {
   };
 
   const notify: Notify = {
-    ok: (what) => setNotice({ kind: "ok", text: `${what} 저장했습니다. 1~2분 뒤 사이트에 반영됩니다.` }),
+    ok: (what, href) => setNotice({ kind: "ok", text: `${what} 저장했습니다. 1~2분 뒤 사이트에 반영됩니다.`, href }),
     error: (text) => setNotice({ kind: "error", text }),
     warn: (text) => setNotice({ kind: "warn", text }),
   };
@@ -160,10 +164,13 @@ export function AdminApp() {
             }`}
           >
             {notice.text}{" "}
-            {notice.kind === "ok" && (
-              <a href={DEPLOY_STATUS_URL} target="_blank" rel="noreferrer" className="font-semibold underline">
-                반영 진행 상황 보기
-              </a>
+            {notice.href && (
+              <>
+                <a href={notice.href} target="_blank" rel="noreferrer" className="font-semibold underline">
+                  사이트에서 확인하기
+                </a>
+                <span className="text-xs opacity-80"> (바로 안 보이면 잠시 뒤 새로 고침해 주세요)</span>
+              </>
             )}
           </p>
         )}
@@ -541,7 +548,7 @@ function useAdminVault(token: string, notify: Notify) {
         if (!(await deleteRepoFile(token, `public/${a.path}`, "Remove board attachment"))) failed++;
       }
       if (failed) notify.warn(`${o.what} 저장했습니다. 다만 지운 첨부 파일 ${failed}개를 저장소에서 지우지 못했습니다. (암호화되어 있어 내용은 보이지 않습니다)`);
-      else notify.ok(o.what);
+      else notify.ok(o.what, BOARD_PAGE);
       return true;
     } catch (e) {
       if (e instanceof ConflictError) {

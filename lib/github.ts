@@ -130,14 +130,6 @@ export async function deleteRepoFile(token: string, path: string, message: strin
   }
 }
 
-export const ACTIONS_URL = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}/actions`;
-
-/**
- * 관리자 화면의 '반영 진행 상황 보기' 링크.
- * Netlify 빌드면 next.config.ts 가 Netlify 배포 목록 주소를 넣어 주고, 아니면(GitHub Pages) GitHub Actions 화면.
- */
-export const DEPLOY_STATUS_URL = process.env.DEPLOY_STATUS_URL || ACTIONS_URL;
-
 /**
  * 관리자 토큰 파일(public/data/admin.json) 읽기 — 토큰 없이 읽습니다.
  * 1) 배포된 사이트의 파일  2) 없거나 예전 것이면 저장소 원본(raw.githubusercontent.com, 공개 저장소일 때)
